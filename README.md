@@ -107,7 +107,27 @@ npx expo run:ios
 
 ### Environment
 
-The app requires Firebase and backend API configuration in `lib/config.ts` and `lib/firebase.ts`.
+Configuration lives in environment variables, not in source. Copy the template
+and fill it in before running the app:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Where to find it |
+| --- | --- |
+| `EXPO_PUBLIC_API_BASE_URL` | Your deployed backend URL |
+| `EXPO_PUBLIC_FIREBASE_*` | Firebase console → Project settings → Your apps → Web app config |
+| `EXPO_PUBLIC_RAZORPAY_KEY_ID` | Razorpay dashboard → Account & Settings → API keys (the **key id**, not the secret) |
+
+For EAS builds, set the same variables as EAS environment variables
+(`eas env:create`) or under `env` in `eas.json`.
+
+> Expo inlines every `EXPO_PUBLIC_*` variable into the shipped JS bundle, so
+> only publishable client identifiers belong in `.env`. Private keys, Razorpay
+> key secrets and service-account JSON must stay on the backend. Firebase web
+> keys are safe to ship, but should be locked down with API key restrictions in
+> Google Cloud and with Firestore/Storage security rules.
 
 ## License
 
